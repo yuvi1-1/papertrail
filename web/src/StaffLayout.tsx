@@ -20,6 +20,7 @@ export function StaffLayout() {
         <strong>PaperTrail</strong>
         <nav>
           <NavLink to="/" end>All orders</NavLink>
+          <NavLink to="/today">Today's 10</NavLink>
         </nav>
         <label className="your-name">
           Your name

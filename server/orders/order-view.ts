@@ -1,5 +1,6 @@
 import { dueDate, riskOf, type Risk } from '../rules/due-date.js';
-import type { Order, Stage } from '../rules/order.js';
+import type { Order, Stage, Status } from '../rules/order.js';
+import type { Pick } from '../rules/todays-picks.js';
 import { nextStage } from '../rules/transitions.js';
 
 /** An order plus everything the operations pages need that isn't stored. */
@@ -8,6 +9,21 @@ export interface OrderView extends Order {
   risk: Risk;
   nextStage: Stage | null;
   possibleDuplicates: string[];
+}
+
+export interface HistoryEntry {
+  id: number;
+  changedAt: string;
+  changedBy: string;
+  fromStage: Status;
+  toStage: Status;
+  reason: string | null;
+}
+
+export interface TodaysPicks {
+  today: string;
+  openOrders: number;
+  picks: (Pick & { order: OrderView })[];
 }
 
 export function toOrderView(order: Order, allOrders: Order[], today: string): OrderView {

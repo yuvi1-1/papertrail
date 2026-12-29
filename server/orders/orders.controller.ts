@@ -18,6 +18,12 @@ export class OrdersController {
     return { today: today(), orders: this.orders.list() };
   }
 
+  // Must come before ':reference', or Nest would look for an order called "today".
+  @Get('today')
+  todaysPicks() {
+    return this.orders.todaysPicks();
+  }
+
   @Get(':reference')
   get(@Param('reference') reference: string) {
     return this.orders.get(reference);

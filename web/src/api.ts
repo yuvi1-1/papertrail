@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 // Types only, so none of the server's code ends up in the browser.
-import type { OrderView } from '../../server/orders/order-view';
-import type { HistoryEntry } from '../../server/orders/orders.service';
+import type { HistoryEntry, OrderView, TodaysPicks } from '../../server/orders/order-view';
 import type { CustomerStatus } from '../../server/status/customer-status';
 
-export type { CustomerStatus, HistoryEntry, OrderView };
+export type { CustomerStatus, HistoryEntry, OrderView, TodaysPicks };
 export type OrderList = { today: string; orders: OrderView[] };
 export type OrderDetail = OrderView & { history: HistoryEntry[] };
 

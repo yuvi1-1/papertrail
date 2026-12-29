@@ -1,18 +1,10 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { now, today } from '../clock.js';
 import { DATABASE, type Db } from '../database.js';
-import type { Order, Stage, Status } from '../rules/order.js';
+import type { Order, Stage } from '../rules/order.js';
+import { pickForToday } from '../rules/todays-picks.js';
 import { moveTo, putOnHold, takeOffHold } from '../rules/transitions.js';
-import { toOrderView, type OrderView } from './order-view.js';
-
-export interface HistoryEntry {
-  id: number;
-  changedAt: string;
-  changedBy: string;
-  fromStage: Status;
-  toStage: Status;
-  reason: string | null;
-}
+import { toOrderView, type HistoryEntry, type OrderView, type TodaysPicks } from './order-view.js';
 
 @Injectable()
 export class OrdersService {
@@ -23,6 +15,16 @@ export class OrdersService {
     return orders
       .map((order) => toOrderView(order, orders, today()))
       .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.reference.localeCompare(b.reference));
+  }
+
+  todaysPicks(): TodaysPicks {
+    const orders = this.allOrders();
+    const picks = pickForToday(orders, today());
+    return {
+      today: today(),
+      openOrders: orders.filter((order) => order.stage !== 'DELIVERED').length,
+      picks: picks.map((pick) => ({ ...pick, order: toOrderView(pick.order, orders, today()) })),
+    };
   }
 
   get(reference: string): OrderView & { history: HistoryEntry[] } {

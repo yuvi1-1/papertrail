@@ -4,6 +4,7 @@ import { CustomerStatusPage } from './CustomerStatusPage';
 import { OrderListPage } from './OrderListPage';
 import { OrderPage } from './OrderPage';
 import { StaffLayout } from './StaffLayout';
+import { TodayPage } from './TodayPage';
 import './style.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -11,6 +12,7 @@ createRoot(document.getElementById('root')!).render(
     <Routes>
       <Route element={<StaffLayout />}>
         <Route index element={<OrderListPage />} />
+        <Route path="today" element={<TodayPage />} />
         <Route path="orders/:reference" element={<OrderPage />} />
       </Route>
       {/* Outside the staff layout, so customers never see staff links. */}
