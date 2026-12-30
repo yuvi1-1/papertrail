@@ -71,7 +71,9 @@ NestJS serves the API and the built React pages. Data is in SQLite.
 
 ## The tool that was new to me: NestJS
 
-> TODO (Yuvraj): in your own words, how you learned it and one thing that confused you.
+I learned it by running the app and following one "Move" click through the code, from the controller to the service to the database.
+
+Dependency injection confused me most. `OrdersService` never creates its own database, and at first I couldn't see where it came from. It asks for one with `@Inject(DATABASE)`, and NestJS passes in the one set up in `app.module.ts`. The tests use the same idea to swap in an in-memory database.
 
 ## How I used AI
 
@@ -79,7 +81,7 @@ Claude wrote most of the code, the tests and the first draft of this README from
 
 **One thing it got wrong:** the React code imported its types from the same file as a NestJS service. The server compiled, but the web build failed on the NestJS decorators. The shared types now live in `server/orders/order-view.ts`, which has no NestJS code in it.
 
-> TODO (Yuvraj): what you checked yourself, and anything you changed.
+**What I checked:** I ran the app, moved PT-1003 a stage, put it on hold and took it off, and checked its history. I looked up PT-1004 as a customer and confirmed the hold reason stays hidden. I read the stage rules, the Today's 10 rule and the function that saves each change, and I ran the tests.
 
 ## What's unfinished
 
@@ -89,4 +91,4 @@ Claude wrote most of the code, the tests and the first draft of this README from
 - **Order details can't be edited**, so PT-1009's missing reason can't be filled in without ending the hold.
 - **There are no automated browser tests.**
 
-**Time spent:** TODO (Yuvraj)
+**Time spent:** about 3 hours of my own time. Claude wrote most of the code.
